@@ -45,13 +45,16 @@ def pipelineConf = new AppPipelineConfig()
 pipelineConf.vaultSecrets = secrets
 
 env.IDAM_URL = 'https://idam-api.aat.platform.hmcts.net'
+def vaultOverrides = [
+  'preview': 'aat',
+]
 
 withPipeline(type, product, component) {
   enableAksStagingDeployment()
   disableLegacyDeployment()
   syncBranchesWithMaster(branchesToSync)
   enableSlackNotifications('#adoption-tech')
-
+  overrideVaultEnvironments(vaultOverrides)
   loadVaultSecrets(secrets)
 
   enablePactAs([ AppPipelineDsl.PactRoles.CONSUMER ])
