@@ -50,11 +50,11 @@ def vaultOverrides = [
 ]
 
 withPipeline(type, product, component) {
+  overrideVaultEnvironments(vaultOverrides)
   enableAksStagingDeployment()
   disableLegacyDeployment()
   syncBranchesWithMaster(branchesToSync)
   enableSlackNotifications('#adoption-tech')
-  overrideVaultEnvironments(vaultOverrides)
   loadVaultSecrets(secrets)
 
   enablePactAs([ AppPipelineDsl.PactRoles.CONSUMER ])
