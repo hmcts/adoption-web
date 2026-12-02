@@ -43,7 +43,7 @@ def branchesToSync = ['demo', 'perftest']
 
 def pipelineConf = new AppPipelineConfig()
 pipelineConf.vaultSecrets = secrets
-pipelineConf.fortifyVaultName= 'adoption-aat'
+
 
 env.IDAM_URL = 'https://idam-api.aat.platform.hmcts.net'
 
@@ -64,7 +64,9 @@ withPipeline(type, product, component) {
   onMaster {
     env.PACT_TAG = 'master'
   }
-
+  onPR() {
+    pipelineConf.fortifyVaultName= 'adoption-aat'
+  }
   afterAlways('build') {
     yarnBuilder.yarn('build')
   }
