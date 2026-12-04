@@ -65,6 +65,7 @@ withPipeline(type, product, component) {
     env.PACT_TAG = 'master'
   }
   onPR() {
+    env.ENV = 'preview'
     pipelineConf.fortifyVaultName= 'adoption-aat'
   }
   afterAlways('build') {
