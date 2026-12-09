@@ -86,7 +86,7 @@ const cy: typeof en = content => ({
         'Nid yw’r cyfeiriad e-bost a ddarparwyd yn gyfeiriad e-bost cymeradwy. Cysylltwch â’ch gweithiwr cymdeithasol neu gynrychiolydd i gadarnhau’r cyfeiriad e-bost cywir',
     },
     applicantLocalAuthority: {
-      required: 'Rhowch enw',
+      required: 'Rhowch enw’r awdurdod lleol',
     },
     applicantLocalAuthorityEmail: {
       required:
