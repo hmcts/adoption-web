@@ -40,7 +40,7 @@ const en = content => ({
         'The email address provided is not an approved email address, please contact your social worker or representative to confirm the correct email for use',
     },
     applicantLocalAuthority: {
-      required: 'Enter a name',
+      required: 'Enter name of local authority',
     },
     applicantLocalAuthorityEmail: {
       required:
