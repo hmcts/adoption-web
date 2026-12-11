@@ -40,7 +40,7 @@ const en = content => ({
         'The email address provided is not an approved email address, please contact your social worker or representative to confirm the correct email for use',
     },
     applicantLocalAuthority: {
-      required: 'Enter a name',
+      required: 'Enter name of local authority',
     },
     applicantLocalAuthorityEmail: {
       required:
@@ -86,7 +86,7 @@ const cy: typeof en = content => ({
         'Nid yw’r cyfeiriad e-bost a ddarparwyd yn gyfeiriad e-bost cymeradwy. Cysylltwch â’ch gweithiwr cymdeithasol neu gynrychiolydd i gadarnhau’r cyfeiriad e-bost cywir',
     },
     applicantLocalAuthority: {
-      required: 'Rhowch enw',
+      required: 'Rhowch enw’r awdurdod lleol',
     },
     applicantLocalAuthorityEmail: {
       required:
