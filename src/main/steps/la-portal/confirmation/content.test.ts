@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
+
 import languageAssertions from '../../../../test/unit/utils/languageAssertions';
 import { CommonContent } from '../../common/common.content';
+
 import { generateContent } from './content';
 
 // Shared test data
@@ -8,11 +10,11 @@ const caseReference = '1234567890123456';
 const childrenFirstName = 'John';
 const userCase = {
   hyphenatedCaseRef: caseReference,
-  childrenFirstName: childrenFirstName,
+  childrenFirstName,
 };
 
 // Expected panel content English
-const expectedEnPanelContent =  `
+const expectedEnPanelContent = `
   Application reference number<br>
     <strong>${caseReference}</strong>
     <br><br>

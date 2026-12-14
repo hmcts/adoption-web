@@ -14,7 +14,7 @@ const en = content => ({
   line2: 'An email will be sent to the applicants to let them know that their application is with the court.',
   line3:
     'You should discuss any attendance at the hearings with the applicants. Particularly if there is a risk that the birth parents may be there.',
-}); 
+});
 
 const cy: typeof en = content => ({
   title: 'Mae eich cais wedi cael ei gyflwyno',
