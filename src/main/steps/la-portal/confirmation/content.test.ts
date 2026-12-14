@@ -83,7 +83,7 @@ describe('application-submitted > content Welsh', () => {
 // Test key information displayed inside govuk panel so highlighted to user
 describe('panel content', () => {
   // Arrange - for panel content tests
-  const userCase = {
+  const confirmationUserCase = {
     hyphenatedCaseRef: '1234567890123456',
     childrenFirstName: 'John',
   };
@@ -92,7 +92,7 @@ describe('panel content', () => {
   it('includes child first name in English panel content', () => {
     const result = generateContent({
       language: 'en',
-      userCase,
+      userCase: confirmationUserCase,
     } as CommonContent);
 
     // Assert
@@ -103,7 +103,7 @@ describe('panel content', () => {
     // Act
     const result = generateContent({
       language: 'cy',
-      userCase,
+      userCase: confirmationUserCase,
     } as CommonContent);
 
     // Assert
@@ -114,7 +114,7 @@ describe('panel content', () => {
     // Act
     const result = generateContent({
       language: 'en',
-      userCase,
+      userCase: confirmationUserCase,
     } as CommonContent);
 
     // Assert
