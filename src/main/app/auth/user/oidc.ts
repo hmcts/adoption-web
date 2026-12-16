@@ -48,6 +48,7 @@ export const getUserDetails = async (
     givenName: jwt.given_name,
     familyName: jwt.family_name,
     roles: jwt.roles,
+    idToken: response.data.id_token,
   };
 };
 
@@ -72,6 +73,7 @@ export const getSystemUser = async (): Promise<UserDetails> => {
     givenName: jwt.given_name,
     familyName: jwt.family_name,
     roles: jwt.roles,
+    idToken: response.data.id_token,
   };
 };
 
