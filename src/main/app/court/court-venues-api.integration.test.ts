@@ -32,6 +32,7 @@ const userDetails: UserDetails = {
   familyName: 'bob',
   id: 'something',
   roles: [],
+  idToken: 'mock-id-token',
 };
 
 describe('Court Lookup', () => {
