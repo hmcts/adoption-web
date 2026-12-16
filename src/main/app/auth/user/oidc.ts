@@ -14,11 +14,16 @@ export const getRedirectUrl = (serviceUrl: string, callbackUrlPageLink: PageLink
   return `${loginUrl}?client_id=${id}&response_type=code&redirect_uri=${callbackUrl}&scope=${scope}`;
 };
 
-export const getEndGlobalSessionUrl = (serviceUrl: string, callbackUrlPageLink: PageLink): string => {
+export const getEndGlobalSessionUrl = (serviceUrl: string, callbackUrlPageLink: PageLink, idToken: string): string => {
   const endSessionUrl: string = config.get('services.idam.endSessionURL');
   const postLogoutRedirectUri = encodeURIComponent(serviceUrl + callbackUrlPageLink);
 
-  return `${endSessionUrl}?post_logout_redirect_uri=${postLogoutRedirectUri}`;
+  if (!idToken) {
+    return postLogoutRedirectUri;
+  } else {
+    const id_token_hint = encodeURI(idToken);
+    return `${endSessionUrl}?post_logout_redirect_uri=${postLogoutRedirectUri}&id_token_hint=${id_token_hint}`;
+  }
 };
 
 export const getUserDetails = async (
