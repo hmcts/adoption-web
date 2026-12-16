@@ -75,6 +75,7 @@ describe('getUserDetails', () => {
       familyName: mockedFamilyName,
       id: mockedId,
       roles: mockedRoles,
+      idToken: token,
     });
   });
 });
@@ -110,6 +111,7 @@ describe('getCaseWorkerUser', () => {
       familyName: mockedFamilyName,
       id: mockedId,
       roles: mockedRoles,
+      idToken: token,
     });
   });
 });
