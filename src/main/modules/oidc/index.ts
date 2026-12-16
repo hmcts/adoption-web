@@ -38,7 +38,7 @@ export class OidcMiddleware {
     //If updating this function also consider updating in the KbaMiddleware
     const destroySessionsAndRedirect = (req, res, next: NextFunction, redirectPage: PageLink) => {
       const serviceUrl = `${protocol}${res.locals.host}${port}`;
-      const endGlobalSessionUrl = getEndGlobalSessionUrl(serviceUrl, redirectPage, req.session.user?.idToken);
+      const endGlobalSessionUrl = getEndGlobalSessionUrl(serviceUrl, redirectPage);
 
       req.session.destroy(err => {
         if (err) {
