@@ -10,9 +10,9 @@ import {
   TIMED_OUT_URL,
 } from '../../steps/urls';
 
-const eventTimer = 5 * 60 * 1000; // 5 minutes
-const TIMEOUT_NOTICE = 2 * 60 * 1000; // 2 minutes
-const sessionTimeoutInterval = 20 * 60 * 1000; // 20 minutes
+const eventTimer = 20 * 1000; // 5 minutes
+const TIMEOUT_NOTICE = 10 * 1000; // 2 minutes
+const sessionTimeoutInterval = 30 * 1000; // 20 minutes
 
 // let timeout;
 let notificationTimer;
