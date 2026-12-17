@@ -25,6 +25,7 @@ const userDetails = {
   givenName: 'Firstname',
   familyName: 'Surname',
   roles: ['adoption-citizen-user'],
+  idToken: 'mock-id-token',
 };
 
 const pactOptions = {

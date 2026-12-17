@@ -43,6 +43,7 @@ export interface UserDetails {
   familyName: string;
   isSystemUser?: boolean;
   roles: string[];
+  idToken: string;
 }
 
 export interface Eligibility {
