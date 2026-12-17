@@ -99,7 +99,7 @@ export class OidcMiddleware {
           }
         }
 
-        const lang = req.query.lang as string | undefined;
+        const lang = req.query.lang ? req.query.lang : 'en';
         if (req.path.startsWith(TIMED_OUT_REDIRECT)) {
           if (!req.session.laPortalKba) {
             return destroySessionsAndRedirect(req, res, next, `${TIMED_OUT_URL}?lang=${lang}`);
