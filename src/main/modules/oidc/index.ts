@@ -38,7 +38,7 @@ export class OidcMiddleware {
     //If updating this function also consider updating in the KbaMiddleware
     const destroySessionsAndRedirect = (req, res, next: NextFunction, redirectPage: PageLink) => {
       const serviceUrl = `${protocol}${res.locals.host}${port}`;
-      const endGlobalSessionUrl = getEndGlobalSessionUrl(serviceUrl, redirectPage);
+      const endGlobalSessionUrl = getEndGlobalSessionUrl(serviceUrl, redirectPage, req.session.user?.idToken);
 
       req.session.destroy(err => {
         if (err) {
@@ -99,7 +99,7 @@ export class OidcMiddleware {
           }
         }
 
-        const lang = req.query.lang as string | undefined;
+        const lang = req.query.lang ? req.query.lang : 'en';
         if (req.path.startsWith(TIMED_OUT_REDIRECT)) {
           if (!req.session.laPortalKba) {
             return destroySessionsAndRedirect(req, res, next, `${TIMED_OUT_URL}?lang=${lang}`);

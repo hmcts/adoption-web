@@ -15,6 +15,7 @@ const userDetails: UserDetails = {
   familyName: 'bob',
   id: 'something',
   roles: ['adoption-citizen-user'],
+  idToken: 'mock-id-token',
 };
 
 describe('CaseApi', () => {

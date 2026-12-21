@@ -39,11 +39,12 @@ describe('getEndGlobalSessionUrl', () => {
   test('should create a valid URL to end global session', () => {
     when(config.get).calledWith('services.idam.endSessionURL').mockReturnValue('https://test/endSession');
 
-    const result = getEndGlobalSessionUrl('http://localhost', CALLBACK_URL);
+    const result = getEndGlobalSessionUrl('http://localhost', CALLBACK_URL, 'mock-id-token');
 
     const url = new URL(result);
     expect(`${url.origin}${url.pathname}`).toBe('https://test/endSession');
     expect(url.searchParams.get('post_logout_redirect_uri')).toBe('http://localhost/receiver');
+    expect(url.searchParams.get('id_token_hint')).toBe('mock-id-token');
   });
 });
 
@@ -74,6 +75,7 @@ describe('getUserDetails', () => {
       familyName: mockedFamilyName,
       id: mockedId,
       roles: mockedRoles,
+      idToken: token,
     });
   });
 });
@@ -109,6 +111,7 @@ describe('getCaseWorkerUser', () => {
       familyName: mockedFamilyName,
       id: mockedId,
       roles: mockedRoles,
+      idToken: token,
     });
   });
 });
